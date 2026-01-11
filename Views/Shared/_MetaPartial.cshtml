@@ -1,0 +1,12 @@
+﻿@inject IConfiguration config
+@{
+	// Настройка для получения Company.Name из файла конфигурации
+	AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
+
+
+	<!-- Meta -->
+	<title>@(ViewBag.Title ?? appConfig?.Company.CompanyName)</title>
+	<link rel="shortcut icon" href="~/img/truck.ico"></link>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+}

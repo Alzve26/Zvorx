@@ -1,0 +1,30 @@
+﻿@inject IConfiguration config
+@{
+
+	// Настройка для получения Company.Name из файла конфигурации
+	AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
+
+
+		<!-- Header Wrapper -->
+		<div id="header-wrapper">
+			<div class="container">
+
+				<!-- Header -->
+				<header id="header">
+					<div class="inner">
+
+						<!-- Logo -->
+						<h1>
+							<a asp-area="" asp-controller="Home" asp-action="Index" id="logo">
+								@appConfig?.Company.CompanyName
+							</a>
+						</h1>
+
+						@* TO DO: ViewComponent *@
+
+					</div>
+				</header>
+
+			</div>
+		</div>
+}

@@ -1,0 +1,21 @@
+﻿@inject IConfiguration config
+@{
+	// Настройка для получения Company.Name из файла конфигурации
+	AppConfig? appConfig = config.GetSection("Project").Get<AppConfig>();
+
+
+	<!-- Footer Wrapper -->
+	<div id="footer-wrapper">
+		<footer id="footer" class="container">
+			<div class="row">
+				<div class="col-12">
+					<div id="copyright">
+						<ul class="menu">
+							<li>&copy; @appConfig?.Company.CompanyName. All rights reserved</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</div>
+}
